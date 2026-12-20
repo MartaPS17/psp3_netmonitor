@@ -1,0 +1,29 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Repo clonat niuat (ja té el seu propi .git)
+psp3_netMonitor/
+
+# Dojo HTML (exclòs a petició de l'usuari)
+dojo_netmonitor.html
