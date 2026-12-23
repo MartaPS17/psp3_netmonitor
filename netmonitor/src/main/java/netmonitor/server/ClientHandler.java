@@ -13,8 +13,6 @@ public class ClientHandler implements Runnable {
       public void run(){
         String ip = socket.getInetAddress().getHostAddress();
         System.out.println("Client connectat desde...IP : " + "" + socket + " .");
-
-        
     }
 
   }

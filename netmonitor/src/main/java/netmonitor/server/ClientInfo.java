@@ -1,13 +1,20 @@
 package netmonitor.server;
+
+import java.net.InetAddress;
+
 public class ClientInfo {
-  private final String ip;
-  private final int port ;
+  private final InetAddress ip;
+  private final int portUdp ;
   private final String nom;
 
-  public ClientInfo(String ip, int port, String nom){
+  public ClientInfo(InetAddress ip, int portUdp, String nom){
     this.ip = ip;
-    this.port = port;
+    this.portUdp = portUdp;
     this.nom = nom;
   }
+
+  public InetAddress getIp(){return ip;}
+  public int getPortUdp(){return portUdp; }
+
 
 }
