@@ -19,12 +19,12 @@ public class ClientHandler implements Runnable {
   }
 
   @Override
-public void run(){
+  public void run(){
     try (Socket s = socket;
       BufferedReader entrada = new BufferedReader(new InputStreamReader(s.getInputStream()));
-      PrintWriter sortida = new PrintWriter(s.getOutputStream(), true)){   // NOU
+      PrintWriter sortida = new PrintWriter(s.getOutputStream(), true)){
 
-        // --- handshake (es teu, sense canvis) ---
+        // --- handshake ---
         String missatge = entrada.readLine();
         String[] parts = missatge.split(" ");
 
@@ -42,7 +42,7 @@ public void run(){
         int total = registry.getLlistaClients();
         broadcaster.enviarGlobal("TOTAL|Actualment hi ha " + total + " clients connectats");
 
-        // --- NOU: bucle de comandes ---
+        // --- bucle de comandes ---
         while (true) {
             String linia = entrada.readLine();
             if (linia == null) break;
@@ -65,9 +65,18 @@ public void run(){
 
                 case "BYE":
                     sortida.println("BYE");
-                    // aquí sortirem des bucle a sa passa 4, amb es finally
                     return;
+                
+                case "SHUTDOWN":
+                  if(s.getInetAddress().isLoopbackAddress()){
+                    broadcaster.enviarGlobal("SERVERDOWN|Servidor s'apaga.");
+                    System.exit(0);    
 
+                  } else {
+                    sortida.println("ERROR|Permís denegat per aturar servidor.");
+                  }
+                  break;
+                  
                 default:
                     sortida.println("ERROR|Comanda desconeguda");
             }
@@ -76,4 +85,5 @@ public void run(){
     } catch (IOException e){
       System.out.println("Error amb el client: " + e.getMessage());
     }
+  }
 }
