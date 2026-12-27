@@ -1,0 +1,35 @@
+[33mcommit 4ef4b4905b35e5f334fa731983ad40b6b01b10b9[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Antler17 <martaperello@paucasesnovescifp.cat>
+Date:   Sun Dec 27 15:53:07 2026 +0100
+
+    [Ex3,punt 3] Shutdown
+
+[33mcommit e04f8d6125752caa2141dbfef723c514a2053823[m
+Author: Antler17 <martaperello@paucasesnovescifp.cat>
+Date:   Sun Dec 27 15:25:50 2026 +0100
+
+    [ClientHandler] Protocol commandes TCP
+
+[33mcommit 53c8712e654efc186c70e1c072cc2fa1b1674174[m
+Author: Antler17 <martaperello@paucasesnovescifp.cat>
+Date:   Wed Dec 23 11:28:36 2026 +0100
+
+    [UdpBroadCaster i ClientInfo] Ex3 punt 1 -Fins enviar notificacions
+
+[33mcommit 857475c180008e4054fa8a86d9eb05dcea7a8caa[m
+Author: Antler17 <martaperello@paucasesnovescifp.cat>
+Date:   Sun Dec 20 17:27:39 2026 +0100
+
+    ClientHandler i ClientInfo instancis - no acabat
+
+[33mcommit 556e33eaabc20981bff3ba82231b206ae7f7d91d[m
+Author: Antler17 <martaperello@paucasesnovescifp.cat>
+Date:   Sun Dec 20 16:37:45 2026 +0100
+
+    TCPServer i ClientHandler
+
+[33mcommit 58227278fbf28387aa52a3b6138304cb770d9876[m
+Author: Antler17 <martaperello@paucasesnovescifp.cat>
+Date:   Sun Dec 20 11:45:25 2026 +0100
+
+    Initial commit: NetMonitor project (server/client TCP + UDP)

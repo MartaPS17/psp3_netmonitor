@@ -20,6 +20,7 @@ public class ClientHandler implements Runnable {
 
   @Override
   public void run(){
+    ClientInfo info = null;
     try (Socket s = socket;
       BufferedReader entrada = new BufferedReader(new InputStreamReader(s.getInputStream()));
       PrintWriter sortida = new PrintWriter(s.getOutputStream(), true)){
@@ -34,7 +35,7 @@ public class ClientHandler implements Runnable {
         }
         int portUdp = Integer.parseInt(parts[1]);
 
-        ClientInfo info = new ClientInfo(s.getInetAddress(), portUdp);
+        info = new ClientInfo(s.getInetAddress(), portUdp);
         registry.registrarClient(info);
 
         String ip = s.getInetAddress().getHostAddress();
@@ -84,6 +85,12 @@ public class ClientHandler implements Runnable {
 
     } catch (IOException e){
       System.out.println("Error amb el client: " + e.getMessage());
+    } finally {
+      if (info != null){
+        registry.eliminarClient(info);
+        String ip = socket.getInetAddress().getHostAddress();
+        broadcaster.enviarGlobal("CLIENT_LEFT | " + ip + " desconnectat. TOTAL DE CLIENTS...| " + registry.getLlistaClients() + " .");
+      }
     }
   }
 }
