@@ -1,19 +1,79 @@
 package netmonitor.server;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.net.Socket;
+import java.time.LocalTime;
 
 public class ClientHandler implements Runnable {
   private final Socket socket;
+  private final ClientRegistry registry;
+  private final UdpBroadcaster broadcaster;
 
-    public ClientHandler(Socket socket){
-      this.socket = socket;
-    }
-
-      @Override
-      public void run(){
-        String ip = socket.getInetAddress().getHostAddress();
-        System.out.println("Client connectat desde...IP : " + "" + socket + " .");
-    }
-
+  public ClientHandler(Socket socket, ClientRegistry clientRegistry, UdpBroadcaster udpBroadcaster){
+    this.socket = socket;
+    this.registry = clientRegistry;
+    this.broadcaster = udpBroadcaster;
   }
 
+  @Override
+public void run(){
+    try (Socket s = socket;
+      BufferedReader entrada = new BufferedReader(new InputStreamReader(s.getInputStream()));
+      PrintWriter sortida = new PrintWriter(s.getOutputStream(), true)){   // NOU
+
+        // --- handshake (es teu, sense canvis) ---
+        String missatge = entrada.readLine();
+        String[] parts = missatge.split(" ");
+
+        if (parts.length != 2 || !parts[0].equals("UDPPORT")){
+          System.out.println("Handshake incorrecte: " + missatge);
+          return;
+        }
+        int portUdp = Integer.parseInt(parts[1]);
+
+        ClientInfo info = new ClientInfo(s.getInetAddress(), portUdp);
+        registry.registrarClient(info);
+
+        String ip = s.getInetAddress().getHostAddress();
+        broadcaster.enviarGlobal("NEW_CLIENT|" + ip + " s'ha connectat");
+        int total = registry.getLlistaClients();
+        broadcaster.enviarGlobal("TOTAL|Actualment hi ha " + total + " clients connectats");
+
+        // --- NOU: bucle de comandes ---
+        while (true) {
+            String linia = entrada.readLine();
+            if (linia == null) break;
+
+            String[] comanda = linia.split(" ", 2);
+
+            switch (comanda[0]) {
+                case "TIME":
+                    sortida.println(LocalTime.now());
+                    break;
+
+                case "ECHO":
+                    sortida.println("OK");
+                    broadcaster.enviarGlobal("MSG|" + ip + ": " + comanda[1]);
+                    break;
+
+                case "COUNT":
+                    sortida.println("CLIENTS|" + registry.getLlistaClients());
+                    break;
+
+                case "BYE":
+                    sortida.println("BYE");
+                    // aquí sortirem des bucle a sa passa 4, amb es finally
+                    return;
+
+                default:
+                    sortida.println("ERROR|Comanda desconeguda");
+            }
+        }
+
+    } catch (IOException e){
+      System.out.println("Error amb el client: " + e.getMessage());
+    }
+}

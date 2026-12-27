@@ -3,17 +3,17 @@ package netmonitor.server;
 import java.net.InetAddress;
 
 public class ClientInfo {
-  private final InetAddress ip;
-  private final int portUdp ;
-  private final String nom;
+  private final String ip;
+  private final int portUdp;
 
-  public ClientInfo(InetAddress ip, int portUdp, String nom){
-    this.ip = ip;
+
+  public ClientInfo(InetAddress ip, int portUdp){
+    this.ip = ip.getHostAddress();
     this.portUdp = portUdp;
-    this.nom = nom;
+
   }
 
-  public InetAddress getIp(){return ip;}
+  public String getIp(){return ip;}
   public int getPortUdp(){return portUdp; }
 
 
